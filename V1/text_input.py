@@ -1,4 +1,5 @@
 import pygame
+from textProcessor import TextProcessor
 
 class TextInput:
     def __init__(self, x, y, width, height, font_size=36, text_color=(0, 0, 0), bg_color=(200, 200, 200), border_color=(0, 0, 0)):
@@ -13,6 +14,7 @@ class TextInput:
         self.active = False  # Indique si l'utilisateur peut écrire
         self.scroll_offset = 0  # Décalage du texte pour scroller
         self.border_size = 3
+        self.processor = TextProcessor()
 
     def handle_event(self, event):
         """ Gère les événements clavier et souris """
@@ -24,7 +26,9 @@ class TextInput:
                 self.text = self.text[:-1]  # Supprimer un caractère
             elif event.key == pygame.K_RETURN:
                 if self.text.strip():  # Ajouter le texte validé si non vide
-                    self.validated_texts.append(self.text)  # Ajouter au début (les plus récents en bas)
+                    self.validated_texts.append(self.text)
+                    self.processor.process_text(self.text)  # Traitement du texte
+                    
                     if len(self.validated_texts) > self.max_lines:
                         self.validated_texts.pop(0)  # Supprimer le plus ancien si dépassement
                 self.text = ""  # Réinitialiser la saisie après validation
@@ -32,10 +36,14 @@ class TextInput:
             else:
                 self.text += event.unicode  # Ajouter le caractère tapé
 
-    
+    def get_last_validated_text(self):
+        """ Retourne le dernier texte validé """
+        if self.validated_texts:
+            return self.validated_texts[-1]  # Dernier texte validé
+        return None
+
     def draw(self, screen):
         """ Dessine le champ de texte et le texte validé au-dessus """
-        # Dessiner le champ de texte
         pygame.draw.rect(screen, self.bg_color, self.rect)  # Fond du champ
         pygame.draw.rect(screen, self.border_color, self.rect, self.border_size if self.active else 1)  # Bordure
 
@@ -43,16 +51,15 @@ class TextInput:
         text_surface = self.font.render(self.text, True, self.text_color)
         screen.blit(text_surface, (self.rect.x + self.border_size + 5 - self.scroll_offset, self.rect.y + 10))
 
-        # Afficher les textes validés (les plus récents en bas)
-        y_offset = self.rect.y - (len(self.validated_texts) * (self.font.get_height() + 5))  # Position pour les textes validés
+        # Afficher les textes validés
+        y_offset = self.rect.y - (len(self.validated_texts) * (self.font.get_height() + 5))
         for line in self.validated_texts:
-            line_surface = self.font.render(line, True, (255, 255, 255))  # Texte validé en blanc
+            line_surface = self.font.render(line, True, (255, 255, 255))
             screen.blit(line_surface, (self.rect.x + self.border_size, y_offset))
-            y_offset += self.font.get_height() + 5  # Espacement entre les lignes
+            y_offset += (self.font.get_height() + 10)  # Espacement entre les entrées
 
         # Si le texte dépasse, activer un défilement horizontal
-        if text_surface.get_width() > self.rect.width - 10:  # Si le texte dépasse la largeur de la zone de texte
-            self.scroll_offset = text_surface.get_width() - self.rect.width + 10  # Défilement horizontal
+        if text_surface.get_width() > self.rect.width - 10:
+            self.scroll_offset = text_surface.get_width() - self.rect.width + 10
         else:
-            self.scroll_offset = 0  # Aucun défilement
-
+            self.scroll_offset = 0
