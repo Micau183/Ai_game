@@ -29,11 +29,8 @@ class UI:
 
     def create_characters(self):
         pikachu1 = Character(50, 300, 250, 250, "V1/characters/pikachu.png")
-        pikachu2 = Character(350, 300, 250, 250, "V1/characters/pikachu.png")
-        pikachu3 = Character(650, 300, 250, 250, "V1/characters/pikachu.png")
         self.characters.append(pikachu1)
-        self.characters.append(pikachu2)
-        self.characters.append(pikachu3)
+
 
     def draw(self):
         for button in self.buttons:
