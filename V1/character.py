@@ -1,10 +1,12 @@
 import pygame
 from inventory import Inventory
+from position import Position
 
 class Character:
-    def __init__(self, x, y, width, height, image_path, Inventories: list[Inventory] = None, attribut=dict):
-
-        self.rect = pygame.Rect(x, y, width, height)
+    def __init__(self, position, image_path, Inventories: list[Inventory] = None, attribut=dict):
+       
+        
+        self.rect = pygame.Rect(position.x, position.y, position.width, position.height)
         self.image = pygame.image.load(image_path)  # Chargement de l'image
         
 

@@ -3,6 +3,7 @@ from text_input import TextInput
 from button import Button
 from character import Character
 from imageProcessor import ImageProcessor
+from position import Position
 
 class UI:
     def __init__(self, screen):
@@ -10,6 +11,15 @@ class UI:
         self.font = pygame.font.Font(None, 48)
         self.buttons = []
         self.characters = []
+
+        self.character_position = [
+            Position(30, 250, 220, 300),
+            Position(270, 250, 220, 300),
+            Position(530, 50, 220, 300),
+            Position(780, 50, 220, 300)
+        ]
+        self.item_position = []
+        self.taken = []
 
         # Champ de texte bien centré
         self.text_input = TextInput(
@@ -20,6 +30,14 @@ class UI:
         )
         self.create_buttons()
         self.create_characters()
+
+    def get_position_character(self):
+        """Renvoie une position disponible et l'ajoute dans taken."""
+        if self.character_position:
+            pos = self.character_position.pop(0)  # Prend la première position disponible
+            self.taken.append(pos)  # Marque cette position comme prise
+            return pos
+        return Position(0,0,0,0) 
 
     def create_buttons(self):
         start_button = Button(1100, 200, 150, 60, "Start", self.font, (255, 255, 255), (0, 128, 0))
@@ -34,14 +52,24 @@ class UI:
     def create_characters(self):
 
         #if the texture does not exist : 
-        self.create_texture("orange_cat", "an orange cat with white stripes")
-        cat = Character(50, 300, 64, 64, "V1/characters/orange_cat.png")
+        #self.create_texture("orange_cat", "an orange cat with white stripes")
+        pos_cat = self.get_position_character()
+        cat = Character(pos_cat, "V1/characters/orange_cat.png")
         self.characters.append(cat)
 
-        # Create a blue tiger next to the orange cat
-        self.create_texture("blue_tiger", "a blue tiger with black spots", width=64, height=64)
-        tiger = Character(220, 300, 64, 64, "V1/characters/blue_tiger.png")
-        self.characters.append(tiger)
+        pos_dog = self.get_position_character()
+        dog = Character(pos_dog, "V1/characters/happydogo_wbg.png")
+        self.characters.append(dog)
+
+        pos_pap = self.get_position_character()
+        pap = Character(pos_pap, "V1/characters/red_butterfly.png")
+        self.characters.append(pap)
+
+        pos_dog = self.get_position_character()
+        dog = Character(pos_dog, "V1/characters/happydogo_wbg.png")
+        self.characters.append(dog)
+       
+      
 
     def draw(self):
         for button in self.buttons:
