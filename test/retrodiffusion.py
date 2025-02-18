@@ -1,6 +1,6 @@
 import requests
 import os
-import postprocess
+import V1.postprocess as postprocess
 
 from PIL import Image
 import io

@@ -2,7 +2,7 @@ import pygame
 from text_input import TextInput
 from button import Button
 from character import Character
-
+from imageProcessor import ImageProcessor
 
 class UI:
     def __init__(self, screen):
@@ -27,10 +27,21 @@ class UI:
         self.buttons.append(start_button)
         self.buttons.append(quit_button)
 
-    def create_characters(self):
-        pikachu1 = Character(50, 300, 250, 250, "V1/characters/pikachu.png")
-        self.characters.append(pikachu1)
+    def create_texture(self, name, prompt, width=64, height=64):
+        newTexture = ImageProcessor(name, prompt, width, height)
+        newTexture.generate_image()
 
+    def create_characters(self):
+
+        #if the texture does not exist : 
+        self.create_texture("orange_cat", "an orange cat with white stripes")
+        cat = Character(50, 300, 64, 64, "V1/characters/orange_cat.png")
+        self.characters.append(cat)
+
+        # Create a blue tiger next to the orange cat
+        self.create_texture("blue_tiger", "a blue tiger with black spots", width=64, height=64)
+        tiger = Character(220, 300, 64, 64, "V1/characters/blue_tiger.png")
+        self.characters.append(tiger)
 
     def draw(self):
         for button in self.buttons:
