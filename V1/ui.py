@@ -55,13 +55,15 @@ class UI:
         cat = Character("cat", "V1/characters/orange_cat.png")
         self.created_characters[cat.name] = cat
 
+        #create_more_character        
     def add_character_to_game(self):
-        """Ajoute un personnage de la liste 'created_characters' à la liste 'characters'."""
+
         cat = self.created_characters.get("cat")
-        if cat:
-            pos_cat = self.get_position_character()
-            cat.set_position(pos_cat)
-            self.characters[cat.name] = cat
+        pos_cat = self.get_position_character()
+        cat.set_position(pos_cat)
+        self.characters[cat.name] = cat
+
+
 
     def draw(self):
         for button in self.buttons:

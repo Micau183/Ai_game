@@ -1,5 +1,5 @@
-# from imageGenerator import ImageGenerator
-# from codeGenerator import CodeGenerator
+from imageGenerator import ImageGenerator
+from codeGenerator import CodeGenerator
 # from textGenerator import TextGenerator
 
 import ollama
@@ -8,8 +8,6 @@ import re
 
 class AIManager:
     def __init__(self, prompt):
-        # self.imageGenerator = ImageGenerator()
-        # self.codeGenerator = CodeGenerator()
         # self.textGenerator = TextGenerator()
 
         self.prompt = prompt 
@@ -24,40 +22,54 @@ class AIManager:
         print(reponse["message"]["content"])
         return reponse["message"]["content"]
 
-    def extraire_valeurs(self, texte):
-        """Extrait les informations des personnages et leurs textures."""
-        def clean_value(val):
-            return None if val.lower() == "None" else val.strip()
 
-        personnages = {
+    def extraire_valeurs(self, texte):
+        """Extrait les informations"""
+        def clean_value(val):
+            return None if val.lower() == "none" else val.strip()
+
+        informations = {
             "Nom_Personnage_1": None,
+            "Description_Personnage_1": None,
             "Nom_Personnage_2": None,
-            "Nom_Personnage_3": None,
-            "Nom_Personnage_4": None
+            "Description_Personnage_2": None
         }
 
-        for key in personnages:
-            match = re.search(fr"{key}\s*:\s*(.+)", texte)
+        for key in informations:
+            # Utilisation d'une regex améliorée pour matcher le texte et éviter des problèmes de mise en forme
+            match = re.search(rf"{key}\s*:\s*(.*?)(?=\s*,|\s*$)", texte)  # Ajout de la gestion des retours à la ligne et de la fin de chaîne
             if match:
-                personnages[key] = clean_value(match.group(1))
+                informations[key] = clean_value(match.group(1))
 
-        self.dico = personnages
-        return personnages  
+        self.dico = informations
+        return informations
+
     
     def traiter_valeurs(self):
-
         if self.dico.get("Nom_Personnage_1") is not None:
-            print(f"Personnage 1 : {self.dico['Nom_Personnage_1']}")
-        if self.dico.get("Nom_Personnage_2") is not None:        
-            print(f"Personnage 2 : {self.dico['Nom_Personnage_2']}") 
-        if self.dico.get("Nom_Personnage_3") is not None:
-            print(f"Personnage 3 : {self.dico['Nom_Personnage_3']}")
-        if self.dico.get("Nom_Personnage_4") is not None:
-            print(f"Personnage 4 : {self.dico['Nom_Personnage_4']}")
+
+            # print("generation_image1")
+            # imageGenerator1 = ImageGenerator(self.dico.get("Nom_Personnage_1"), self.dico.get("Description_Personnage_1"))
+            # imageGenerator1.generate_image()
+            # print("image générée")
+            
+            print("generation_code1")
+            codeGenerator1 = CodeGenerator(self.dico.get("Nom_Personnage_1"), "V1/characters/orange_cat.png")
+            codeGenerator1.create_character()
+            print("code généré")
+
+        # if self.dico.get("Nom_Personnage_2") is not None:
+        #     print("generation_image2")
+        #     imageGenerator2 = ImageGenerator(self.dico.get("Nom_Personnage_2"), self.dico.get("Description_Personnage_2"))
+        #     imageGenerator2.generate_image()
+        #     print("image générée")
+
+        
+        
            
 
 def main():
-    ai_manager = AIManager("Je me promene dans la foret et je rencontre un magicien et son chien")
+    ai_manager = AIManager("Un montagnard avec des cheveux gris")
     
     # Récupération de la réponse de l'IA
     resultat = ai_manager.completion_balisee()
@@ -68,6 +80,10 @@ def main():
     print("Résultats :")
     for key, value in valeurs.items():
         print(f"{key} : {value}")
+
+    ai_manager.traiter_valeurs()
+
+    
 
 
 if __name__ == "__main__":
