@@ -55,7 +55,15 @@ class UI:
         cat = Character("cat", "V1/characters/orange_cat.png")
         self.created_characters[cat.name] = cat
 
-        #create_more_character        
+        alice = Character('alice', 'V1/characters/orange_cat.png')
+        self.created_characters[alice.name] = alice
+
+        bob = Character('bob', 'V1/characters/orange_cat.png')
+        self.created_characters[bob.name] = bob
+
+        #create_more_character 
+        
+               
     def add_character_to_game(self):
 
         cat = self.created_characters.get("cat")

@@ -35,8 +35,8 @@ class CodeGenerator:
             return (
                 f"        {self.nom} = Character('{self.nom}', '{self.path}')\n"
                 f"        self.created_characters[{self.nom}.name] = {self.nom}\n"
-                "        "
-                "        #create_more_character"
+                "\n"
+                "        #create_more_character \n"
             )
 
         #create_more_character"

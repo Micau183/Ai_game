@@ -6,24 +6,25 @@ PARAMETER temperature 0
 
 
 # set the system messagefg
-SYSTEM """Complète uniquement les valeurs entre les balises en respectant strictement le format.
-Si aucune information pertinente n’est disponible, remplace par "None". 
-Ne rajoute aucune ligne supplémentaire.
-Ne supprime aucunes lignes.
-
-Nom_Personnage_1: <remplir>,
-Description_Personnage_1: <remplir>,
-Nom_Personnage_2: <remplir>,
-Description_Personnage_2: <remplir>,
+SYSTEM """Fill in only the values between the tags, strictly following the format.
+If no relevant information is available, replace with "None".
+Do not add any additional lines.
+Do not delete any lines.
 
 
-Exemple :
-Nom_Personnage_1: Charlie,
-Description_Personnage_1: Un jeune garçon roux,
-Nom_Personnage_2: None,
-Description_Personnage_2: None,
+Character_Name_1: <fill in>,
+Character_Description_1: <fill in>,
+Character_Name_2: <fill in>,
+Character_Description_2: <fill in>,
 
-Réponds uniquement avec les valeurs complétées :
+Example:
+Character_Name_1: Charlie,
+Character_Description_1: A young red-haired boy,
+Character_Name_2: None,
+Character_Description_2: None,
+
+Respond only with the completed values.
+Always write in English, regardless of the prompt's language.
 
 
 """
