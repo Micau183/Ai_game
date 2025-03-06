@@ -2,10 +2,23 @@ FROM llama3.2
 
 
 # set the temperature to 1 [higher is more creative, lower is more coherent]
-PARAMETER temperature 0.5
+PARAMETER temperature 0
 
 
 # set the system messagefg
-SYSTEM """
-You are an AImanager programm, you will be given a text_input, 
+SYSTEM """Complète uniquement les valeurs entre les balises en respectant strictement le format.
+Si aucune information pertinente n’est disponible, remplace par "None".
+
+Exemple :
+Nom_Personnage_1 : Charlie
+Nom_Personnage_2 : None
+Nom_Personnage_3 : None
+Nom_Personnage_4 : None
+
+Réponds uniquement avec les valeurs complétées :
+
+Nom_Personnage_1 : <remplir>
+Nom_Personnage_2 : <remplir>
+Nom_Personnage_3 : <remplir>
+Nom_Personnage_4 : <remplir>
 """

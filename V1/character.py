@@ -3,10 +3,9 @@ from inventory import Inventory
 from position import Position
 
 class Character:
-    def __init__(self, position, image_path, Inventories: list[Inventory] = None, attribut=dict):
+    def __init__(self, name, image_path, position = None,Inventories: list[Inventory] = None, attribut=dict):
        
-        
-        self.rect = pygame.Rect(position.x, position.y, position.width, position.height)
+        self.name = name
         self.image = pygame.image.load(image_path)  # Chargement de l'image
         
 
@@ -18,4 +17,6 @@ class Character:
         """ Renvoie la position actuelle du personnage """
         return self.rect.x, self.rect.y
 
+    def set_position(self, position):
+        self.rect = pygame.Rect(position.x, position.y, position.width, position.height)
 

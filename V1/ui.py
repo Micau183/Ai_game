@@ -10,8 +10,9 @@ class UI:
         self.screen = screen
         self.font = pygame.font.Font(None, 48)
         self.buttons = []
-        self.characters = []
-
+        self.characters = {}  # Dictionnaire des personnages "en jeu"
+        self.created_characters = {}  # Dictionnaire des personnages créés mais pas encore "en jeu"
+        
         self.character_position = [
             Position(30, 250, 220, 300),
             Position(270, 250, 220, 300),
@@ -50,32 +51,23 @@ class UI:
         newTexture.generate_image()
 
     def create_characters(self):
+        # Crée les personnages mais ne les ajoute pas encore au jeu
+        cat = Character("cat", "V1/characters/orange_cat.png")
+        self.created_characters[cat.name] = cat
 
-        #if the texture does not exist : 
-        #self.create_texture("orange_cat", "an orange cat with white stripes")
-        pos_cat = self.get_position_character()
-        cat = Character(pos_cat, "V1/characters/orange_cat.png")
-        self.characters.append(cat)
-
-        pos_dog = self.get_position_character()
-        dog = Character(pos_dog, "V1/characters/happydogo_wbg.png")
-        self.characters.append(dog)
-
-        pos_pap = self.get_position_character()
-        pap = Character(pos_pap, "V1/characters/red_butterfly.png")
-        self.characters.append(pap)
-
-        pos_dog = self.get_position_character()
-        dog = Character(pos_dog, "V1/characters/happydogo_wbg.png")
-        self.characters.append(dog)
-       
-      
+    def add_character_to_game(self):
+        """Ajoute un personnage de la liste 'created_characters' à la liste 'characters'."""
+        cat = self.created_characters.get("cat")
+        if cat:
+            pos_cat = self.get_position_character()
+            cat.set_position(pos_cat)
+            self.characters[cat.name] = cat
 
     def draw(self):
         for button in self.buttons:
             button.draw(self.screen)
         
-        for character in self.characters:
+        for character in self.characters.values():
             character.draw(self.screen)
 
         # Dessiner le champ de texte avec une bordure noire
@@ -87,6 +79,7 @@ class UI:
                 if button.is_clicked(event.pos):
                     if button.text == "Start":
                         print("Start button clicked!")
+                        self.add_character_to_game()
                     elif button.text == "Quit":
                         pygame.quit()
 

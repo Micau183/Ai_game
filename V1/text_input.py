@@ -1,6 +1,6 @@
 import pygame
 from textProcessor import TextProcessor
-from aiManager import AiManager 
+# from aiManager import AiManager 
 
 class TextInput:
     def __init__(self, x, y, width, height, font_size=36, text_color=(0, 0, 0), bg_color=(200, 200, 200), border_color=(0, 0, 0)):
@@ -16,7 +16,7 @@ class TextInput:
         self.scroll_offset = 0  # Décalage du texte pour scroller
         self.border_size = 3
         self.processor = TextProcessor()
-        self.aiManager = AiManager()
+        # self.aiManager = AiManager()
 
     def handle_event(self, event):
         """ Gère les événements clavier et souris """
