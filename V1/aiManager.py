@@ -39,8 +39,10 @@ class AIManager:
         informations = {
             "Character_Name_1": None,
             "Character_Description_1": None,
+            "Character_Class_1" : None,
             "Character_Name_2": None,
-            "Character_Description_2": None
+            "Character_Description_2": None,
+            "Character_Class_2" : None,
         }
 
         # Boucle à travers chaque clé pour chercher dans le texte correspondant
@@ -67,6 +69,13 @@ class AIManager:
 
     
     def traiter_valeurs(self):
+
+        if self.dico.get("Character_Class_1") is not None:
+            print("generation_class1")
+            codeGenerator1 = CodeGenerator(nom_class=self.dico.get("Character_Class_1"), file_to_modify="V1/generated_class.py")
+            codeGenerator1.create_class()
+            print("class générée")  
+            
         
         if self.dico.get("Character_Name_1") is not None:
 
@@ -76,7 +85,7 @@ class AIManager:
             # print("image générée")
             
             print("generation_code1")
-            codeGenerator1 = CodeGenerator(self.dico.get("Character_Name_1"), "V1/characters/orange_cat.png")
+            codeGenerator1 = CodeGenerator(nom_class=self.dico.get("Character_Class_1"), nom=self.dico.get("Character_Name_1"), path="V1/characters/orange_cat.png")
             codeGenerator1.create_character()
             print("code généré")
 
@@ -100,7 +109,7 @@ class AIManager:
            
 
 def main():
-    ai_manager = AIManager("une épéiste nommée Alice et un magicien nommé Bob")
+    ai_manager = AIManager("create a guerrier")
     # Récupération de la réponse de l'IA
     resultat = ai_manager.completion_balisee()
     

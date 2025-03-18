@@ -1,0 +1,41 @@
+class Character(Serializable):
+    def __init__(self, name, image_path):
+        self.name= name
+        self.image = pygame.image.load(image_path)  # Chargement de l'image
+        self.rect = pygame.Rect(0, 0, 50, 50)  # Position et taille par défaut
+
+    def draw(self, screen):
+        """ Dessine le personnage à l'écran """
+        screen.blit(self.image, self.rect)  # Afficher l'image du personnage
+
+    def get_position(self):
+        """ Renvoie la position actuelle du personnage """
+        return self.rect.x, self.rect.y
+
+    def set_position(self, position):
+        self.rect = pygame.Rect(position.x, position.y, position.width, position.height)
+    
+
+class Inventory(Serializable):
+    """ Gère une collection d'éléments (attaques, objets, etc.) """
+    def __init__(self):
+        self.elements = []  # Liste des éléments
+
+    def add_element(self, element):
+        """Ajoute un élément à l'inventaire"""
+        self.elements.append(element)
+
+    def remove_element(self, element):
+        """Supprime un élément de l'inventaire s'il est présent"""
+        if element in self.elements:
+            self.elements.remove(element)
+
+    def list_elements(self):
+        """Renvoie la liste des noms des éléments"""
+        return [element.name for element in self.elements]
+
+
+class Element(Serializable):
+    """ Élément de base (peut être une attaque, un objet, etc.) """
+    def __init__(self, name):
+        self.name = name

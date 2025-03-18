@@ -4,6 +4,7 @@ from button import Button
 from character import Character
 from imageProcessor import ImageProcessor
 from position import Position
+from generated_class import *
 
 class UI:
     def __init__(self, screen):
@@ -60,6 +61,9 @@ class UI:
 
         bob = Character('bob', 'V1/characters/orange_cat.png')
         self.created_characters[bob.name] = bob
+    
+
+
 
         #create_more_character 
         
