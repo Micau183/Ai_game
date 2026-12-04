@@ -2,13 +2,13 @@ import json
 import ollama
 
 class CodeGenerator:
-    def __init__(self, nom="", description="", nom_class="", path="", file_to_modify="V1/ui.py"):
+    def __init__(self, nom="", description="", nom_class="", path=""):
         
         self.nom = nom
         self.description = description
         self.nom_class = nom_class
         self.path = path
-        self.file_to_modify = file_to_modify
+        
 
         self.result = None  # Stocke le résultat du traitement
         
@@ -35,7 +35,7 @@ class CodeGenerator:
         self.result = self.modif_code(response.response)
         
 
-    def modifier_fichier_python(self, critere, remplacement):
+    def modifier_fichier_python(self, critere, remplacement, file_to_modify):
         """
         Modifie les lignes dans un fichier Python en fonction d'un critère donné.
 
@@ -43,7 +43,7 @@ class CodeGenerator:
         :param critere: Une fonction qui retourne True pour les lignes à modifier.
         :param remplacement: Une fonction qui génère la nouvelle ligne.
         """
-        with open(self.file_to_modify, 'r') as fichier:
+        with open(file_to_modify, 'r') as fichier:
             lignes = fichier.readlines()
 
         nouvelles_lignes = []
@@ -53,7 +53,7 @@ class CodeGenerator:
             else:
                 nouvelles_lignes.append(ligne)  # Conserve la ligne telle quelle
 
-        with open(self.file_to_modify, 'w') as fichier:
+        with open(file_to_modify, 'w') as fichier:
             fichier.writelines(nouvelles_lignes)
 
     def create_character(self):
@@ -71,7 +71,7 @@ class CodeGenerator:
 
         #create_more_character"
         
-        self.modifier_fichier_python(critere, remplacement)
+        self.modifier_fichier_python(critere, remplacement, file_to_modify="V1/ui.py")
 
     def create_class(self):
         def critere(ligne):
@@ -88,12 +88,9 @@ class CodeGenerator:
             f"Define specific attributes and methods for the {self.nom_class} class, making sure it has unique behaviors.\n"
             f"Additionally, you may create sub-classes inheriting from the Inventory or Element classes, depending on the design.\n"
             f"Please ensure that the {self.nom_class} class itself is not instantiated in this file.\n"
+            f"Do not write any code outside of the class definition.\n"
             f"Here is an example of a Pokemon class that inherits from the Character class:\n"
         )
-
-
-        
-       
 
         # Construire le prompt complet
         full_prompt = game_data_text + "\n" + end_prompt + "\n" + example_text
@@ -111,6 +108,42 @@ class CodeGenerator:
                 )
             
 
-        self.modifier_fichier_python(critere, remplacement)
+        self.modifier_fichier_python(critere, remplacement, file_to_modify="V1/generated_class.py")
+
+
+    def create_instances(self):
+        def critere(ligne):
+            return "#create_more_instances" in ligne
+        
+        with open("V1/generated_class.py", "r") as file:
+            generated = file.read()
+        
+
+        end_prompt = (
+            f"Create the {self.nom_class} {self.nom}, with the description : {self.description} and the path : {self.path} \n"
+            f"You can use the code given above and only this code. \n"
+            f"Do not create any class or function, only the instances. \n"
+            f"Once you created {self.nom}, add it to the created_character by following the example : \n"
+            f""" cat = Character("cat", "V1/characters/orange_cat.png")
+                self.created_characters[cat.name] = cat"""
+        )
+
+        # Construire le prompt complet
+        full_prompt = generated + "\n" + end_prompt
+
+        print(full_prompt)  
+
+        self.process_code(full_prompt)
+        
+        def remplacement(ligne):
+                
+                return (
+                f"        {self.result}"
+                f"\n"
+                f"        #create_more_instances \n"
+                )
+            
+
+        self.modifier_fichier_python(critere, remplacement, file_to_modify="V1/ui.py")
 
     

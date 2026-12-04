@@ -40,9 +40,6 @@ class AIManager:
             "Character_Name_1": None,
             "Character_Description_1": None,
             "Character_Class_1" : None,
-            "Character_Name_2": None,
-            "Character_Description_2": None,
-            "Character_Class_2" : None,
         }
 
         # Boucle à travers chaque clé pour chercher dans le texte correspondant
@@ -72,8 +69,10 @@ class AIManager:
 
         if self.dico.get("Character_Class_1") is not None:
             print("generation_class1")
-            codeGenerator1 = CodeGenerator(nom_class=self.dico.get("Character_Class_1"), file_to_modify="V1/generated_class.py")
+            #à refaire propre
+            codeGenerator1 = CodeGenerator(nom_class=self.dico.get("Character_Class_1"), nom=self.dico.get("Character_Name_1"), path="V1/characters/orange_cat.png", description=self.dico.get("Character_Description_1"))
             codeGenerator1.create_class()
+            codeGenerator1.create_instances()
             print("class générée")  
             
         
@@ -109,7 +108,7 @@ class AIManager:
            
 
 def main():
-    ai_manager = AIManager("create a guerrier")
+    ai_manager = AIManager("create a frog named froggy")
     # Récupération de la réponse de l'IA
     resultat = ai_manager.completion_balisee()
     

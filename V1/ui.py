@@ -63,9 +63,20 @@ class UI:
         self.created_characters[bob.name] = bob
     
 
-
+        froggy = Amphibian('froggy', 'V1/characters/orange_cat.png')
+        self.created_characters[froggy.name] = froggy
 
         #create_more_character 
+ 
+  
+        froggy = Amphibian("Froggy", "V1/characters/frog.png", "pond")
+        created_character = {}
+        created_character["froggy"] = froggy
+        print(froggy.habitat)  # pond
+        froggy.eat("insects")  
+        froggy.eat("leaves") 
+        froggy.adapt_to_environment()
+        #create_more_instances 
         
                
     def add_character_to_game(self):

@@ -15,17 +15,11 @@ Do not delete any lines.
 Character_Name_1: <fill in (1 word)>,
 Character_Description_1: <fill in (5 word max)>,
 Character_Class_1: <fill in (1 word)>,
-Character_Name_2: <fill in (1 word)>,
-Character_Description_2: <fill in (5 word max)>,
-Character_Class_2: <fill in (1 word)>,
 
 Example:
 Character_Name_1: Bob,
 Character_Description_1: A swordman,
 Character_Class_1: Fighter,
-Character_Name_2: None,
-Character_Description_2: None,
-Character_Class_2: None,
 
 Respond only with the completed values.
 Always write in English, regardless of the prompt's language.
